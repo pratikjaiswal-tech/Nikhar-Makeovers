@@ -4,15 +4,15 @@ Open your website followed by `/admin` and sign in with your private owner accou
 
 ## Publish your first photograph
 
-1. Choose **Photo management → Add photographs**. Select a shared category and choose files from your phone or drop them into the upload area on a computer.
-2. Open each file in the batch. Review its preview, set the English title, description, captions and alternative text. Add Hindi translations where available. Missing Hindi text uses the corresponding English field.
-3. Paste a specific HTTPS Instagram post link if available. The public card otherwise opens your official profile. Set position **1** to place the item first. A blank position appends new media or keeps the current position on edits.
+1. Choose **Photo management → Add photographs** and select a shared category. Choose **Uploaded photo** to send a file to Supabase, or choose **Instagram post or Reel** and paste a public Instagram URL in Media details. Instagram embeds must be allowed by the account and post. The Instagram option does not copy the media into Supabase.
+2. For each item, set the English title, description, captions and alternative text. Uploaded photos have a local preview. Add Hindi translations where available; missing Hindi text uses the corresponding English field.
+3. For uploaded photos, you can add a specific Instagram post link for the **View on Instagram** action. For Instagram-sourced items, the post is embedded directly in the public portfolio and its original Instagram link is available to visitors. Set position **1** to place the item first. A blank position appends new media or keeps the current position on edits.
 4. Choose **Draft** for private review or **Published** to display it. Select **Featured** for homepage highlights. Click **Save item**. Each successful item in a batch is recorded separately. Retry processes the remaining items.
 5. Open **View website → Gallery**. Only published items in active categories appear. Visitors can open the viewer or ask about the exact look on WhatsApp.
 
 ## Videos and Reels
 
-Choose **Video management → Add videos**. For MP4 or WebM, select a file and inspect the preview. MP4 with H.264 video and AAC audio offers broad compatibility. Export large recordings at 1080p or 720p on your phone. The upload form displays the limit before you choose files. Select a custom thumbnail or let the browser attempt to capture a frame. For an Instagram Reel select **Instagram Reel or post**, enter the specific link and optionally add a thumbnail.
+Choose **Video management → Add videos**. Select **Uploaded video** for an MP4 or WebM file, or choose **Instagram post or Reel** and paste its public URL. Instagram-sourced items are embedded in the public portfolio and do not use Supabase media storage. For uploaded videos, MP4 with H.264 video and AAC audio offers broad compatibility. Export large recordings at 1080p or 720p on your phone. The upload form displays the limit before you choose files. Select a custom thumbnail or let the browser attempt to capture a frame.
 
 Uploads show transferred bytes and progress. **Pause upload** stops the transfer. **Retry unsaved items** resumes a still-valid TUS session when the same browser, file and destination are available. Keep the original file available if you reopen the page. Browser support, local data removal and server upload-session expiry affect resumption.
 

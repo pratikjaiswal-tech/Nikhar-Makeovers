@@ -731,8 +731,8 @@ export function Privacy() {
       <h2>{t("Language and external services", "भाषा और बाहरी सेवाएँ")}</h2>
       <p>
         {t(
-          "This device remembers your language preference. Portfolio files are delivered through our storage provider. WhatsApp, Instagram and Google Maps handle visits to their services under their own privacy policies.",
-          "यह डिवाइस आपकी भाषा पसंद याद रखता है। पोर्टफोलियो फ़ाइलें हमारे स्टोरेज प्रदाता से मिलती हैं। WhatsApp, Instagram और Google Maps पर उनकी अपनी गोपनीयता नीतियाँ लागू होती हैं।",
+          "This device remembers your language preference. Uploaded portfolio files are delivered through our storage provider. Instagram posts and Reels embedded in the portfolio load from Instagram, which may receive information about your visit under its privacy policy. WhatsApp and Google Maps handle visits to their services under their own privacy policies.",
+          "यह डिवाइस आपकी भाषा पसंद याद रखता है। अपलोड की गई पोर्टफोलियो फ़ाइलें हमारे स्टोरेज प्रदाता से मिलती हैं। पोर्टफोलियो में एम्बेड किए गए Instagram पोस्ट और Reels, Instagram से लोड होते हैं; उसकी गोपनीयता नीति के अनुसार उसे आपकी विज़िट की जानकारी मिल सकती है। WhatsApp और Google Maps पर उनकी अपनी गोपनीयता नीतियाँ लागू होती हैं।",
         )}
       </p>
       <p>

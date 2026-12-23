@@ -135,7 +135,7 @@ export function Preview({ item, onClose }: { item: Row; onClose: () => void }) {
       <h2>{item.title_en}</h2>
       {item.source_type === "instagram" ? (
         <a href={item.instagram_url} target="_blank" rel="noreferrer">
-          Open Instagram video
+          Open original Instagram post
         </a>
       ) : q.data ? (
         item.media_type === "video" ? (

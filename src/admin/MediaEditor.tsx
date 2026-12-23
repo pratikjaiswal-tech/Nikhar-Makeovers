@@ -176,6 +176,7 @@ export default function MediaEditor({
           }
           if (m.source_type === "instagram") {
             m.storage_path = null;
+            m.thumbnail_path = null;
             m.mime_type = null;
             m.file_size_bytes = null;
             m.duration_seconds = null;
@@ -284,7 +285,24 @@ export default function MediaEditor({
               </select>
             </Field>
             <Link to="/admin/categories">Manage or add categories</Link>
-            <div
+            <Field label={kind === "photo" ? "Photo source" : "Video source"}>
+              <select
+                value={i.meta.source_type || "upload"}
+                onChange={(e) => meta("source_type", e.target.value)}
+              >
+                <option value="upload">
+                  {kind === "photo" ? "Uploaded photo" : "Uploaded video"}
+                </option>
+                <option value="instagram">Instagram post or Reel</option>
+              </select>
+            </Field>
+            {i.meta.source_type === "instagram" ? (
+              <p className="muted">
+                Add a public Instagram post or Reel URL in Media details. The
+                embed is hosted by Instagram and links visitors to the original
+                post.
+              </p>
+            ) : <div
               className="drop"
               onDragOver={(e) => e.preventDefault()}
               onDrop={(e) => {
@@ -315,7 +333,7 @@ export default function MediaEditor({
                   }}
                 />
               </Field>
-            </div>
+            </div>}
             {items.length > 1 && (
               <div className="toolbar">
                 {items.map((x, n) => (
@@ -334,17 +352,6 @@ export default function MediaEditor({
           <section className="panel">
             <h2>Media details</h2>
             <fieldset disabled={i.saved}>
-              {kind === "video" && (
-                <Field label="Video source">
-                  <select
-                    value={i.meta.source_type}
-                    onChange={(e) => meta("source_type", e.target.value)}
-                  >
-                    <option value="upload">Uploaded video</option>
-                    <option value="instagram">Instagram Reel or post</option>
-                  </select>
-                </Field>
-              )}
               {i.url &&
                 i.meta.source_type === "upload" &&
                 (kind === "video" ? (

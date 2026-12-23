@@ -12,6 +12,41 @@ import {
 } from "lucide-react";
 import { ordered, useAsset } from "../lib/data";
 import { External, safeUrl, useStudio, WaIcon, type Row } from "./context";
+type InstagramWindow = Window & {
+  instgrm?: { Embeds: { process: () => void } };
+};
+let instagramEmbedScript: Promise<void> | undefined;
+function InstagramEmbed({ url }: { url: string }) {
+  useEffect(() => {
+    const instagramWindow = window as InstagramWindow;
+    if (instagramWindow.instgrm?.Embeds) {
+      instagramWindow.instgrm.Embeds.process();
+      return;
+    }
+    instagramEmbedScript ??= new Promise<void>((resolve, reject) => {
+      const script = document.createElement("script");
+      script.async = true;
+      script.src = "https://www.instagram.com/embed.js";
+      script.onload = () => resolve();
+      script.onerror = () => reject(new Error("Instagram embed failed to load"));
+      document.body.appendChild(script);
+    });
+    void instagramEmbedScript
+      .then(() => instagramWindow.instgrm?.Embeds.process())
+      .catch(() => undefined);
+  }, [url]);
+  return (
+    <blockquote
+      className="instagram-media np-instagram-embed"
+      data-instgrm-permalink={url}
+      data-instgrm-version="14"
+    >
+      <a href={url} target="_blank" rel="noreferrer">
+        View this post or Reel on Instagram
+      </a>
+    </blockquote>
+  );
+}
 function MediaLinks({ item }: { item: Row }) {
   const { t, s, field, wa } = useStudio();
   const src = safeUrl(item.instagram_url, true);
@@ -53,7 +88,9 @@ function MediaCard({ item, onOpen }: { item: Row; onOpen: () => void }) {
   );
   return (
     <article className="np-media-card">
-      <button
+      {item.source_type === "instagram" && safeUrl(item.instagram_url, true) ? (
+        <InstagramEmbed url={safeUrl(item.instagram_url, true)!} />
+      ) : <button
         type="button"
         onClick={onOpen}
         className={"np-media-photo " + (video ? "is-video" : "")}
@@ -75,7 +112,7 @@ function MediaCard({ item, onOpen }: { item: Row; onOpen: () => void }) {
             <Play size={22} />
           </span>
         )}
-      </button>
+      </button>}
       <div className="np-media-copy">
         <small>{field(category, "name")}</small>
         <h3>{field(item, "title")}</h3>
@@ -163,7 +200,9 @@ function Viewer({
           if (!zoom && Math.abs(delta) > 75) move(delta < 0 ? 1 : -1);
         }}
       >
-        {url ? (
+        {item.source_type === "instagram" && safeUrl(item.instagram_url, true) ? (
+          <InstagramEmbed url={safeUrl(item.instagram_url, true)!} />
+        ) : url ? (
           item.media_type === "video" ? (
             <StableVideo key={item.id} url={url}/>
           ) : before ? <Comparison before={before} after={url} alt={field(item,"alt_text")||field(item,"title")}/> : (
