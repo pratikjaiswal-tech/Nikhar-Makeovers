@@ -2,9 +2,12 @@ import { defineConfig, loadEnv } from "vite";
 import react from "@vitejs/plugin-react";
 import tailwind from "@tailwindcss/vite";
 export default defineConfig(({ mode }) => {
-  const env = loadEnv(mode, process.cwd(), "VITE_");
-  const clientKey = env.VITE_SUPABASE_PUBLISHABLE_KEY;
-  if (Boolean(env.VITE_SUPABASE_URL) !== Boolean(clientKey)) {
+  const env = loadEnv(mode, process.cwd(), ["VITE_", "NEXT_PUBLIC_"]);
+  const supabaseUrl = env.VITE_SUPABASE_URL || env.NEXT_PUBLIC_SUPABASE_URL;
+  const clientKey =
+    env.VITE_SUPABASE_PUBLISHABLE_KEY ||
+    env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
+  if (Boolean(supabaseUrl) !== Boolean(clientKey)) {
     throw Error("Configure both the Supabase URL and the publishable key.");
   }
   if (clientKey && !clientKey.startsWith("sb_publishable_")) {
@@ -39,6 +42,12 @@ export default defineConfig(({ mode }) => {
     "/privacy",
   ];
   return {
+    define: {
+      "import.meta.env.VITE_SUPABASE_URL": JSON.stringify(supabaseUrl || ""),
+      "import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY": JSON.stringify(
+        clientKey || "",
+      ),
+    },
     plugins: [
       react(),
       tailwind(),
