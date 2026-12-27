@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc --noEmit && vite build && node tests/browser-bundle-check.mjs",
+    "build": "tsc --noEmit && vite build && node tests/browser-bundle-check.mjs && node scripts/prerender.mjs",
     "preview": "vite preview",
     "test": "vitest run",
     "test:browser": "playwright test --config tests/browser.config.ts"

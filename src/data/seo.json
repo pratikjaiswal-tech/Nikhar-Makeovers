@@ -1,0 +1,59 @@
+{
+  "origin": "https://nikhar-makeovers.vercel.app",
+  "listingName": "Nikhar herbal beauty parlour",
+  "noindex": ["/booking", "/privacy"],
+  "routes": {
+    "/": {
+      "title": "Pinky Jaiswal | Nikhar Makeovers, Chandrawatiganj",
+      "description": "Meet Pinky Jaiswal at Nikhar Makeovers, listed as Nikhar herbal beauty parlour in Fatehabad Chandrawatiganj. Explore beauty and bridal services."
+    },
+    "/about": {
+      "title": "Pinky Jaiswal, Makeup Artist | Nikhar Makeovers",
+      "description": "Meet Pinky Jaiswal, owner and makeup artist at Nikhar Makeovers in Chandrawatiganj. Learn about her experience and the studio’s approach."
+    },
+    "/services": {
+      "title": "Beauty Services in Chandrawatiganj | Nikhar Makeovers",
+      "description": "Browse makeup, hair, skin and beauty services at Nikhar Makeovers in Fatehabad Chandrawatiganj. Ask the studio about pricing and appointments."
+    },
+    "/services/makeup": {
+      "title": "Makeup Services | Nikhar Makeovers, Chandrawatiganj",
+      "description": "Explore bridal, HD, airbrush, party and traditional makeup options at Nikhar Makeovers. Inquire about a personalised look and pricing."
+    },
+    "/services/hair": {
+      "title": "Hair Styling & Care | Nikhar Makeovers",
+      "description": "Explore haircuts, styling, hair spa, colouring and occasion hairstyles at Nikhar Makeovers in Chandrawatiganj. Contact us for pricing."
+    },
+    "/services/skin-beauty": {
+      "title": "Skin & Beauty Care | Nikhar Makeovers",
+      "description": "Browse facials, waxing, threading, hand and foot care at Nikhar Makeovers in Chandrawatiganj. Ask about current prices and appointments."
+    },
+    "/services/other": {
+      "title": "Mehendi, Nails & Draping | Nikhar Makeovers",
+      "description": "Explore mehendi, nail styling, saree draping and bridal accessories at Nikhar Makeovers. Contact the studio about your occasion."
+    },
+    "/bridal": {
+      "title": "Bridal Makeup in Chandrawatiganj | Nikhar Makeovers",
+      "description": "Discuss bridal makeup, hairstyling, paid trials and wedding venue appointments with Nikhar Makeovers in Fatehabad Chandrawatiganj."
+    },
+    "/gallery": {
+      "title": "Makeup & Beauty Gallery | Nikhar Makeovers",
+      "description": "Explore the Nikhar Makeovers photo portfolio for makeup, hairstyles and occasion looks. Ask the studio about a look you like."
+    },
+    "/videos": {
+      "title": "Beauty Videos | Nikhar Makeovers",
+      "description": "Explore beauty and styling videos from Nikhar Makeovers or visit the studio’s Instagram profile for its latest looks."
+    },
+    "/contact": {
+      "title": "Contact Nikhar Makeovers | Chandrawatiganj",
+      "description": "Find Nikhar Makeovers on Dharmat Road, Fatehabad Chandrawatiganj. Get directions, call or message the studio about appointments."
+    },
+    "/booking": {
+      "title": "Appointment Inquiry | Nikhar Makeovers",
+      "description": "Request a beauty or bridal appointment at Nikhar Makeovers through WhatsApp. Share your preferred service and date for confirmation."
+    },
+    "/privacy": {
+      "title": "Privacy Information | Nikhar Makeovers",
+      "description": "Read how Nikhar Makeovers handles appointment inquiries, language preferences and links to external services."
+    }
+  }
+}

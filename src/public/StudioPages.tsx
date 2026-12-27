@@ -31,6 +31,7 @@ import {
   useStudio,
   type Row,
 } from "./context";
+import { listingName } from "../seo";
 import { MediaGrid } from "./Portfolio";
 const serviceIcons = [Sparkles, Scissors, Flower2, Gem];
 function Categories() {
@@ -93,13 +94,14 @@ function Owner({ standalone = false }: { standalone?: boolean }) {
         <div>
           <p className="np-eyebrow">{t("Meet the artist", "कलाकार से मिलें")}</p>
           <Heading>
-            {t("The Artistry Behind Your Glow", "आपके निखार की कलाकार")}
+            {standalone ? t("Meet ", "मिलें · ") + s.owner_name : t("The Artistry Behind Your Glow", "आपके निखार की कलाकार")}
           </Heading>
-          <h3>{s.owner_name}</h3>
+          {!standalone && <h3>{s.owner_name}</h3>}
           <span className="np-muted">
             {t("Owner & Makeup Artist", "संस्थापक और मेकअप आर्टिस्ट")}
           </span>
           <p>{field(s, "about")}</p>
+          <p>{t("Google Maps listing", "Google Maps पर नाम")} · {listingName}</p>
           <p>
             {t(
               "With " +
@@ -664,6 +666,7 @@ export function Contact() {
           <MapPin />
           <h2>{s.business_name}</h2>
           <p>{s.owner_name}</p>
+          <p>{t("Google Maps listing", "Google Maps पर नाम")} · {listingName}</p>
           <address>{address}</address>
           <p>
             <Clock3 size={16} /> {hours(s, lang)}{" "}
@@ -731,8 +734,8 @@ export function Privacy() {
       <h2>{t("Language and external services", "भाषा और बाहरी सेवाएँ")}</h2>
       <p>
         {t(
-          "This device remembers your language preference. Portfolio files are delivered through our storage provider. WhatsApp, Instagram and Google Maps handle visits to their services under their own privacy policies.",
-          "यह डिवाइस आपकी भाषा पसंद याद रखता है। पोर्टफोलियो फ़ाइलें हमारे स्टोरेज प्रदाता से मिलती हैं। WhatsApp, Instagram और Google Maps पर उनकी अपनी गोपनीयता नीतियाँ लागू होती हैं।",
+          "This device remembers your language preference. Uploaded portfolio files are delivered through our storage provider. Instagram posts and Reels embedded in the portfolio load from Instagram, which may receive information about your visit under its privacy policy. WhatsApp and Google Maps handle visits to their services under their own privacy policies.",
+          "यह डिवाइस आपकी भाषा पसंद याद रखता है। अपलोड की गई पोर्टफोलियो फ़ाइलें हमारे स्टोरेज प्रदाता से मिलती हैं। पोर्टफोलियो में एम्बेड किए गए Instagram पोस्ट और Reels, Instagram से लोड होते हैं; उसकी गोपनीयता नीति के अनुसार उसे आपकी विज़िट की जानकारी मिल सकती है। WhatsApp और Google Maps पर उनकी अपनी गोपनीयता नीतियाँ लागू होती हैं।",
         )}
       </p>
       <p>

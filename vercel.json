@@ -1,9 +1,19 @@
 {
   "rewrites": [
-    {
-      "source": "/((?!.*\\.[a-zA-Z0-9]+$).*)",
-      "destination": "/index.html"
-    }
+    { "source": "/about", "destination": "/about.html" },
+    { "source": "/services", "destination": "/services.html" },
+    { "source": "/services/makeup", "destination": "/services/makeup.html" },
+    { "source": "/services/hair", "destination": "/services/hair.html" },
+    { "source": "/services/skin-beauty", "destination": "/services/skin-beauty.html" },
+    { "source": "/services/other", "destination": "/services/other.html" },
+    { "source": "/bridal", "destination": "/bridal.html" },
+    { "source": "/gallery", "destination": "/gallery.html" },
+    { "source": "/videos", "destination": "/videos.html" },
+    { "source": "/contact", "destination": "/contact.html" },
+    { "source": "/booking", "destination": "/booking.html" },
+    { "source": "/privacy", "destination": "/privacy.html" },
+    { "source": "/admin", "destination": "/index.html" },
+    { "source": "/admin/:path*", "destination": "/index.html" }
   ],
   "headers": [
     {

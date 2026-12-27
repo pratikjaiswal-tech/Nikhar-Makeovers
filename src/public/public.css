@@ -688,6 +688,17 @@
   height: 100%;
   object-fit: cover;
 }
+.np-instagram-embed {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  max-width: 540px;
+  margin: 0 auto !important;
+  background: #fff;
+}
+.np-media-card > .np-instagram-embed {
+  max-width: 100%;
+}
 .np-play {
   position: absolute;
   border: 1px solid #fff9;
