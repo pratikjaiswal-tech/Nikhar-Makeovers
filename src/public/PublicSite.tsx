@@ -22,6 +22,7 @@ import {
 import { Home, About, Bridal, Contact, Privacy, NotFound } from "./StudioPages";
 import { Directory, Booking } from "./Services";
 import { Portfolio } from "./Portfolio";
+import { businessSchema, noindexPaths, publicSettings, routeSeo, siteOrigin } from "../seo";
 import "./public.css";
 const navigation = [
   ["/", "Home", "मुखपृष्ठ"],
@@ -85,8 +86,9 @@ function Header() {
           <span>
             <MapPin size={14} />
             <a href={safeUrl(s.maps_url)} target="_blank" rel="noreferrer">
-              {field(s, "address").split(",").slice(2, 4).join(",").trim() ||
-                field(s, "address")}
+              {String(s.address_en).includes("Fatehabad Chandrawatiganj")
+                ? t("Fatehabad Chandrawatiganj", "फतेहाबाद चंद्रावतीगंज")
+                : field(s, "address").split(",")[0]}
             </a>
           </span>
           <span>
@@ -235,6 +237,7 @@ function Metadata() {
   const { pathname } = useLocation();
   useEffect(() => {
     const route = pathname.split("/")[1] || "";
+    const seo = routeSeo(pathname);
     const titles: Record<string, string> = {
       "": t("Bridal Makeup & Beauty Parlour", "ब्राइडल मेकअप और ब्यूटी पार्लर"),
       about: t("Meet the artist", "कलाकार से मिलें"),
@@ -247,11 +250,10 @@ function Metadata() {
       privacy: t("Privacy", "गोपनीयता"),
     };
     document.documentElement.lang = lang;
-    document.title =
-      (titles[route] || t("Page unavailable", "पृष्ठ उपलब्ध नहीं")) +
-      " | " +
-      s.business_name;
-    const portrait = location.origin + "/studio-portrait.jpg";
+    document.title = lang === "en" && seo.title
+      ? seo.title
+      : (titles[route] || t("Page unavailable", "पृष्ठ उपलब्ध नहीं")) + " | " + s.business_name;
+    const portrait = siteOrigin + "/bridal-editorial.jpg";
     const meta = (key: string, value: string, attr = "name") => {
       let node = document.head.querySelector<HTMLMetaElement>(
         "meta[" + attr + '="' + key + '"]',
@@ -263,44 +265,29 @@ function Metadata() {
       }
       node.content = value;
     };
-    const description = (titles[route] || "") + " · " + field(s, "about");
+    const description = lang === "en" && seo.description
+      ? seo.description
+      : (titles[route] || "") + " · " + field(s, "about");
     meta("description", description);
     meta("og:title", document.title, "property");
     meta("og:description", description, "property");
     meta("og:type", "website", "property");
     meta("og:image", portrait, "property");
-    const script = document.createElement("script");
+    meta("og:url", siteOrigin + seo.path, "property");
+    meta("twitter:card", "summary_large_image");
+    meta("robots", seo.title && !noindexPaths.includes(seo.path) ? "index, follow" : "noindex, follow");
+    const script = document.getElementById("business-schema") as HTMLScriptElement || document.createElement("script");
+    script.id = "business-schema";
     script.type = "application/ld+json";
-    const coords = safeUrl(s.maps_url)
-      ? new URL(s.maps_url).searchParams
-          .get("q")
-          ?.match(/^(-?\d+(?:\.\d+)?),\s*(-?\d+(?:\.\d+)?)$/)
-      : null;
-    script.textContent = JSON.stringify({
-      "@context": "https://schema.org",
-      "@type": "BeautySalon",
-      name: s.business_name,
-      address: field(s, "address"),
-      telephone: "+" + String(s.phone).replace(/\D/g, ""),
-      email: s.email,
-      founder: { "@type": "Person", name: s.owner_name },
-      foundingDate: String(s.established_year),
-      sameAs: [safeUrl(s.instagram_url, true)].filter(Boolean),
-      geo: coords
-        ? {
-            "@type": "GeoCoordinates",
-            latitude: Number(coords[1]),
-            longitude: Number(coords[2]),
-          }
-        : undefined,
-    });
-    document.head.append(script);
-    const origin = import.meta.env.VITE_SITE_ORIGIN;
-    const canonical = origin ? document.createElement("link") : null;
-    if (canonical) {
+    script.textContent = JSON.stringify(businessSchema(s));
+    if (!script.isConnected) document.head.append(script);
+    const canonical = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]') || document.createElement("link");
+    if (seo.title) {
       canonical.rel = "canonical";
-      canonical.href = new URL(pathname, origin).href;
-      document.head.append(canonical);
+      canonical.href = siteOrigin + seo.path;
+      if (!canonical.isConnected) document.head.append(canonical);
+    } else {
+      canonical.remove();
     }
     return () => {
       script.remove();
@@ -353,7 +340,7 @@ export default function PublicSite() {
     <StudioContext.Provider
       value={{
         content: query.data,
-        s: query.data.website_settings[0],
+      s: publicSettings(query.data.website_settings[0]),
         lang,
         setLang,
       }}

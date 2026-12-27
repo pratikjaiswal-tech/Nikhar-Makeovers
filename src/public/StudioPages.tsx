@@ -31,6 +31,7 @@ import {
   useStudio,
   type Row,
 } from "./context";
+import { listingName } from "../seo";
 import { MediaGrid } from "./Portfolio";
 const serviceIcons = [Sparkles, Scissors, Flower2, Gem];
 function Categories() {
@@ -93,13 +94,14 @@ function Owner({ standalone = false }: { standalone?: boolean }) {
         <div>
           <p className="np-eyebrow">{t("Meet the artist", "कलाकार से मिलें")}</p>
           <Heading>
-            {t("The Artistry Behind Your Glow", "आपके निखार की कलाकार")}
+            {standalone ? t("Meet ", "मिलें · ") + s.owner_name : t("The Artistry Behind Your Glow", "आपके निखार की कलाकार")}
           </Heading>
-          <h3>{s.owner_name}</h3>
+          {!standalone && <h3>{s.owner_name}</h3>}
           <span className="np-muted">
             {t("Owner & Makeup Artist", "संस्थापक और मेकअप आर्टिस्ट")}
           </span>
           <p>{field(s, "about")}</p>
+          <p>{t("Google Maps listing", "Google Maps पर नाम")} · {listingName}</p>
           <p>
             {t(
               "With " +
@@ -664,6 +666,7 @@ export function Contact() {
           <MapPin />
           <h2>{s.business_name}</h2>
           <p>{s.owner_name}</p>
+          <p>{t("Google Maps listing", "Google Maps पर नाम")} · {listingName}</p>
           <address>{address}</address>
           <p>
             <Clock3 size={16} /> {hours(s, lang)}{" "}
